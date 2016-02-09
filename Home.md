@@ -54,3 +54,22 @@ Add paths of vendor assets to the precompile configuration on `config/applicatio
 
     config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
 ```
+
+On `app/assets/javascript/application.js` remove `turbolinks` and add angular with:
+
+```
+//= require angular/angular
+```
+
+Rename `application.css` to `application.css.scss`
+
+```
+$  mv app/assets/stylesheets/application.css app/assets/stylesheets/application.css.scss
+```
+
+And add:
+
+```scss
+@import "bootstrap-sass-official/assets/stylesheets/bootstrap-sprockets";
+@import "bootstrap-sass-official/assets/stylesheets/bootstrap";
+```
