@@ -73,3 +73,10 @@ And add:
 @import "bootstrap-sass-official/assets/stylesheets/bootstrap-sprockets";
 @import "bootstrap-sass-official/assets/stylesheets/bootstrap";
 ```
+Tag: step-2
+
+## Step 3
+
+```
+$ rails g controller welcome index
+```
