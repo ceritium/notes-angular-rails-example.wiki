@@ -26,6 +26,7 @@ Now install some javascript stuff
 ```
 $ brew install node
 $ npm install -g bower
+```
 
 Add `bower-rails` gem.
 
@@ -33,8 +34,23 @@ Add `bower-rails` gem.
 $ bundle install
 ```
 
+Create a `Bowerfile`
 ```ruby
 asset 'angular'
 asset 'bootstrap-sass-official'
 # vim: ft=ruby
+```
+
+Install assets with:
+
+```
+$ rake bower:install
+```
+
+Add paths of vendor assets to the precompile configuration on `config/application.rb`
+```ruby
+    config.assets.paths << Rails.root.join("vendor", "assets", "bower_components")
+    config.assets.paths << Rails.root.join("vendor", "assets", "bower_components", "bootstrap-sass-official", "assets", "fonts")
+
+    config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
 ```
