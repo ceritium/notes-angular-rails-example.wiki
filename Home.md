@@ -1,5 +1,9 @@
 # Tutorial
 
+### Summary
+
+Describe how to setup an application Rails + Angular. Solve assets management, precompile, authentication with Devise, consume resources with authentication, CSRF token, and run common angular tests with Rails.
+
 ## Step 1
 ```
 $ rails new notes --quiet --database=postgresql
@@ -80,3 +84,5 @@ Tag: step-2
 ```
 $ rails g controller welcome index
 ```
+
+WIP....
