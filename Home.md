@@ -92,4 +92,18 @@ Tag: step-2
 $ rails g controller welcome index
 ```
 
+Create the file `app/assets/javascripts/app.js` with:
+```javascript
+var notes = angular.module('notes', []);
+```
+
+Replace `app/views/welcome/index.html.erb` with:
+```html
+<div class="container" ng-app="notes">
+  <input ng-model="text" class="form-control" type="text" placeholder="Write something" autofocus>
+  <h1 ng-if="text">{{text}}</h1>
+</div>
+```
+Tag: step-3
+
 WIP....
