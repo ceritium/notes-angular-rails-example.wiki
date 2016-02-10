@@ -2,7 +2,14 @@
 
 ### Summary
 
-Describe how to setup an application Rails + Angular. Solve assets management, precompile, authentication with Devise, consume resources with authentication, CSRF token, and run common angular tests with Rails.
+Describe how to setup an application Rails + Angular. 
+
+- assets management
+- precompile
+- authentication with Devise
+- consume resources with authentication
+- CSRF token
+- run common angular tests with Rails
 
 ## Step 1
 ```
