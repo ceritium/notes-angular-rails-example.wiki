@@ -106,4 +106,12 @@ Replace `app/views/welcome/index.html.erb` with:
 ```
 Tag: step-3
 
+## Step 4
+
+
+Scaffold for notes
+```
+rails g scaffold notes title description --no-stylesheets --no-assets --no-fixture --no-helper
+```
+
 WIP....
