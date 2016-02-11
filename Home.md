@@ -134,4 +134,68 @@ Add to `app/assets/javascripts/application.js`
 //= require angular-rails-templates
 ```
 
+Replace `app/assets/javascripts/app.js` with:
+
+```js
+var notes = angular.module('notes', [
+  'templates',
+  'ngRoute',
+  'ngResource',
+  'controllers'
+]);
+
+notes.config([
+  '$routeProvider', function($routeProvider) {
+    return $routeProvider.when('/', {
+      templateUrl: "index.html",
+      controller: 'NotesController'
+    });
+  }
+]);
+
+controllers = angular.module('controllers',[]);
+```
+
+Create `app/assets/javascripts/controllers/NotesController.js` with:
+```js
+controllers = angular.module('controllers');
+
+controllers.controller("NotesController",
+    ['$scope', '$routeParams', '$location', '$resource', function($scope, $routeParams, $location, $resource) {
+      $scope.notes = [
+        {title: 'a title'},
+        {title: 'other title'},
+      ];
+}]);
+```
+Which will be automatically loaded thanks to the `require_three .` of `application.js`
+
+Replace `app/views/welcome/index.html.erb` with:
+
+```html
+<div ng-app="notes">
+  <div class="view-container">
+    <div ng-view class="view-frame animate-view"></div>
+  </div>
+</div>
+```
+
+Create `app/assets/javascripts/templates/index.html` with:
+```html
+<div class="col-md-6 col-md-offset-3">
+  <h1> TODO </h1>
+  <input ng-model="text" class="form-control" type="text" placeholder="Write something" autofocus="true">
+  <ul class="list-group">
+    <li ng-repeat="note in notes" class="list-group-item"> {{ note.title }}
+      <div class="pull-right">
+        <button class="btn btn-xs btn-success">Edit</button>
+        <button class="btn btn-xs btn-danger">Delete</button>
+      </div>
+    </li>
+  </ul>
+</div>
+```
+
+Will be loaded on angular thanks to `angular-rails-templates`.
+
 WIP....
