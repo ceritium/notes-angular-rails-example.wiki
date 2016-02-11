@@ -108,12 +108,30 @@ Tag: step-3
 
 ## Step 4
 
-
 Scaffold for notes
 ```
 $ rails g scaffold notes title description --no-stylesheets --no-assets --no-fixture --no-helper
 $ rake db:migrate
 $ rm -rf app/views/notes/*.html.erb
+```
+
+Add to `Bowerfile`:
+```ruby
+asset 'angular-route'
+asset 'angular-resource'
+```
+
+Add to `Gemfile`:
+```ruby
+gem 'angular-rails-templates', '1.0.0.beta2'
+```
+Right now the gem has a bug with Rails that is solved in the beta.
+
+Add to `app/assets/javascripts/application.js`
+```js
+//= require angular-route/angular-route
+//= require angular-resource/angular-resource
+//= require angular-rails-templates
 ```
 
 WIP....
