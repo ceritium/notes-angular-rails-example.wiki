@@ -111,7 +111,9 @@ Tag: step-3
 
 Scaffold for notes
 ```
-rails g scaffold notes title description --no-stylesheets --no-assets --no-fixture --no-helper
+$ rails g scaffold notes title description --no-stylesheets --no-assets --no-fixture --no-helper
+$ rake db:migrate
+$ rm -rf app/views/notes/*.html.erb
 ```
 
 WIP....
