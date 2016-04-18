@@ -104,6 +104,8 @@ Replace `app/views/welcome/index.html.erb` with:
   <h1 ng-if="text">{{text}}</h1>
 </div>
 ```
+
+Uncomment `root 'welcome#index'` from config/routes.rb
 Tag: step-3
 
 ## Step 4
