@@ -19,7 +19,7 @@ $ rake db:create
 
 Remove some useless gems for this example:
 
-- turbolinks
+- turbolinks (and remove require from application.js)
 - webconsole
 
 And add:
